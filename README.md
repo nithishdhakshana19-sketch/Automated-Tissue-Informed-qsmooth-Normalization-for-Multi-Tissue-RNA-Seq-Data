@@ -237,5 +237,5 @@ This tool is part of ongoing bioinformatics research. Please cite appropriately 
 
 ## 👤 Author
 
-**Nithiyanandam M**
+**Nithish D**
 Tissue-Aware RNA-seq Normalization Project
