@@ -1,0 +1,62 @@
+# ===========================================================
+# 🧬 Tissue-Aware RNA-seq Normalization Tool — Configuration
+# ===========================================================
+
+# ── Pipeline Parameters ───────────────────────────────────
+pipeline:
+  confidence_threshold: 0.95        # Min confidence for tissue grouping
+  log_transform_pseudocount: 1.0    # Added before log2(x + pseudocount)
+  scaling_method: "zscore"          # zscore | minmax | none
+
+# ── Model Paths (relative to project root) ────────────────
+models:
+  tissue_classifier: "models/lr_tissue_model.joblib"
+  confidence_model: "models/rf_confidence_model.joblib"
+  label_encoder: "models/label_encoder.joblib"
+
+# ── Marker Directories ────────────────────────────────────
+markers:
+  base_dir: "markers"
+  tiers:
+    - "tier_A"
+    - "tier_B"
+    - "tier_C"
+
+# ── Tau Bins ──────────────────────────────────────────────
+tau_bins:
+  base_dir: "tau_bins"
+  bins:
+    - "tau_bin_tau_0p79_0p70"
+    - "tau_bin_tau_0p89_0p80"
+    - "tau_bin_tau_0p94_0p90"
+    - "tau_bin_tau_0p99_0p95"
+    - "tau_bin_tau_eq_1"
+
+# ── QSmooth ───────────────────────────────────────────────
+qsmooth:
+  r_script: "run_qsmooth.R"
+  enabled: true
+
+# ── Input Format ──────────────────────────────────────────
+input:
+  supported_formats:
+    - ".csv"
+    - ".tsv"
+    - ".csv.gz"
+    - ".parquet"
+    - ".h5"
+    - ".hdf5"
+  expected_layout: "rows=genes, columns=samples"
+  value_type: "TPM / FPKM / raw counts"
+  gene_id_format: "Ensembl gene IDs (ENSG...)"
+
+# ── Output Settings ───────────────────────────────────────
+output:
+  normalized_file: "normalized_expression.csv"
+  predictions_file: "tissue_predictions.csv"
+  qc_file: "qc_metrics.json"
+  density_plot: "density_plot.png"
+  pca_plot: "pca_plot.png"
+  log_file: "run_log.txt"
+  zip_file: "results.zip"
+  plot_dpi: 150

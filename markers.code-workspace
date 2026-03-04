@@ -1,0 +1,16 @@
+{
+	"folders": [
+		{
+			"path": "markers"
+		},
+		{
+			"path": "models"
+		},
+		{
+			"path": "tau_bins"
+		},
+		{
+			"path": "utils"
+		}
+	]
+}

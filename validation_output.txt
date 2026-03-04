@@ -1,0 +1,126 @@
+﻿python : Traceback (most recent call last):
+At line:1 char:1
++ python c:\RNAseq_TissueAware_Normalization\R
+NAseq_TissueAware_Tool\va ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( 
+   Traceback (most recent call last)::String  
+  ) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandEr 
+   ror
+ 
+  File "c:\RNAseq_TissueAware_Normalization\RN
+Aseq_TissueAware_Tool\validate_tool.py", line 
+228, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+
+============================================================
+  ≡ƒôü  TEST 1: File Structure
+============================================================
+  Γ£à  File exists: run_tool.py
+  Γ£à  File exists: inference.py
+  Γ£à  File exists: app.py
+  Γ£à  File exists: config.yaml
+  Γ£à  File exists: requirements.txt
+  Γ£à  File exists: README.md
+  Γ£à  File exists: run_qsmooth.R
+  Γ£à  File exists: models/lr_tissue_model.joblib
+  Γ£à  File exists: models/rf_confidence_model.joblib
+  Γ£à  File exists: models/label_encoder.joblib
+  Γ£à  Dir  exists: models/
+  Γ£à  Dir  exists: markers/
+  Γ£à  Dir  exists: markers/tier_A/
+  Γ£à  Dir  exists: markers/tier_B/
+  Γ£à  Dir  exists: markers/tier_C/
+  Γ£à  Dir  exists: tau_bins/
+  Γ£à  Dir  exists: utils/
+  Γ£à  Markers tier_A: 54 tissue files
+  Γ£à  Markers tier_B: 54 tissue files
+  Γ£à  Markers tier_C: 54 tissue files
+  Γ£à  Tau bins: 5 files
+
+============================================================
+  ≡ƒôª  TEST 2: Python Imports
+============================================================
+  Γ¥î  import numpy  ΓÇö Run: pip install numpy
+  Γ¥î  import pandas  ΓÇö Run: pip install pandas
+  Γ¥î  import scikit-learn  ΓÇö Run: pip install scikit-learn
+  Γ¥î  import joblib  ΓÇö Run: pip install joblib
+  Γ¥î  import matplotlib  ΓÇö Run: pip install matplotlib
+  Γ¥î  import scipy  ΓÇö Run: pip install scipy
+  ΓÜá∩╕Å   import shap (optional)  ΓÇö Run: pip install shap
+  ΓÜá∩╕Å   import streamlit (optional)  ΓÇö Run: pip install streamlit
+  ΓÜá∩╕Å   import reportlab (optional)  ΓÇö Run: pip install reportlab
+  ΓÜá∩╕Å   import requests (optional)  ΓÇö Run: pip install requests
+  ΓÜá∩╕Å   import yaml (optional)  ΓÇö Run: pip install yaml
+
+============================================================
+  ≡ƒöº  TEST 3: Internal Module Imports
+============================================================
+  Γ¥î  utils.io.load_expression  ΓÇö No module named 'pandas'
+  Γ¥î  utils.normalization_detect.detect_normalization  ΓÇö No module named 'numpy'
+  Γ¥î  utils.transform.log_transform  ΓÇö No module named 'numpy'
+  Γ¥î  utils.scaling.scale_expression  ΓÇö No module named 'pandas'
+  Γ¥î  utils.rough_predict.rough_tissue_predict  ΓÇö No module named 'joblib'
+  Γ¥î  utils.grouping.build_qsmooth_groups  ΓÇö No module named 'pandas'
+  Γ£à  utils.qsmooth_runner.run_qsmooth
+  Γ¥î  utils.pipeline_qsmooth.qsmooth_pipeline  ΓÇö No module named 'pandas'
+  Γ¥î  utils.qc.compute_qc_metrics  ΓÇö No module named 'numpy'
+  Γ¥î  utils.markers.load_tier_markers  ΓÇö No module named 'pandas'
+  Γ¥î  utils.marker_validation.validate_prediction  ΓÇö No module named 'pandas'
+  Γ¥î  utils.confidence_rf.refine_confidence  ΓÇö No module named 'joblib'
+  Γ£à  utils.export.export_results_zip
+  Γ¥î  utils.report.generate_pdf_report  ΓÇö No module named 'reportlab'
+  Γ¥î  utils.explain.explain_prediction  ΓÇö No module named 'shap'
+  Γ£à  utils.concordance.marker_shap_concordance
+  Γ¥î  utils.tau_enrichment.tau_enrichment  ΓÇö No module named 'pandas'
+  Γ¥î  utils.pipeline.full_pipeline  ΓÇö No module named 'pandas'
+  Γ¥î  inference.TissueAwareInference  ΓÇö No module named 'pandas'
+
+============================================================
+  ≡ƒñû  TEST 4: Model Loading
+============================================================
+  Γ¥î  LR model loads  ΓÇö No module named 'joblib'
+  Γ¥î  Label encoder loads  ΓÇö name 'joblib' is not defined
+  Γ£à  RF model exists (722 MB)
+
+============================================================
+  ≡ƒö¼  TEST 5: Pipeline Stage Unit Tests
+============================================================
+  Γ¥î  Pipeline unit tests  ΓÇö Error: No module named 'numpy'
+
+============================================================
+  ≡ƒôè  TEST 6: R / QSmooth Check
+============================================================
+  Γ£à  Rscript available: Rscript (R) version 4.5.1 (2025-06-13)
+  Γ£à  R package 'qsmooth' installed
+
+============================================================
+  ≡ƒÜÇ  TEST 7: CLI Entry Point
+============================================================
+  Γ¥î  run_tool.py --help works  ΓÇö Exit code: 1
+  Γ¥î  --input flag documented  ΓÇö Missing --input in help
+  Γ¥î  --output flag documented  ΓÇö Missing --output in help
+  Γ¥î  --skip-qsmooth documented  ΓÇö Missing --skip-qsmooth in help
+
+============================================================
+  ≡ƒºá  TEST 8: Inference Engine (predict-only)
+============================================================
+  Γ¥î  Inference engine  ΓÇö No module named 'pandas'
+
+============================================================
+  ≡ƒôï  VALIDATION SUMMARY
+============================================================
+
+  Γ£à  Passed : 27
+  Γ¥î  Failed : 30
+  ΓÜá∩╕Å   Warned : 5
+  ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+  Total checks : 62
+
+  ΓòöΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòù
+  Γòæ  Γ¥î  ISSUES FOUND ΓÇö fix before submission    Γòæ
+  ΓòÜΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓò¥
+

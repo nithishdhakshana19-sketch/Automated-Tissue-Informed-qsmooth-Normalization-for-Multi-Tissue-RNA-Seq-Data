@@ -1,0 +1,40 @@
+# ===========================================================
+# 🧬 Tissue-Aware RNA-seq Normalization Tool
+# ===========================================================
+# Python dependencies
+
+# ── Core Scientific Stack ─────────────────────────────────
+numpy>=1.21.0
+pandas>=1.4.0
+scikit-learn>=1.0.0
+scipy>=1.7.0
+
+# ── Visualization ─────────────────────────────────────────
+matplotlib>=3.5.0
+
+# ── Model Serialization ───────────────────────────────────
+joblib>=1.1.0
+
+# ── Explainability ────────────────────────────────────────
+shap>=0.41.0
+
+# ── PDF Reports ───────────────────────────────────────────
+reportlab>=3.6.0
+
+# ── HTTP Downloads ────────────────────────────────────────
+requests>=2.27.0
+
+# ── Streamlit Cloud UI (optional) ─────────────────────────
+streamlit>=1.20.0
+
+# ── Configuration ─────────────────────────────────────────
+pyyaml>=6.0
+
+# ===========================================================
+# 📋 R DEPENDENCY (required for QSmooth)
+# ===========================================================
+# Install R package:
+#   BiocManager::install("qsmooth")
+#
+# Ensure 'Rscript' is on your system PATH.
+# ===========================================================
